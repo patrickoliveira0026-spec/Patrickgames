@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rincão Games - Coleção Digital</title>
+    <style>
+        body { 
+            background-image: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85)), 
+                              url('https://i.imgur.com/RIITA4i.jpeg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        .hero { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background: rgba(15, 15, 15, 0.8);
+            border-bottom: 3px solid #107c10;
+            box-shadow: 0 4px 20px rgba(16, 124, 16, 0.5);
+            position: relative; 
+        }
+        .hero__logo { 
+            max-width: 150px; 
+            border-radius: 10px; 
+            border: 2px solid #107c10;
+            box-shadow: 0 0 15px rgba(16, 124, 16, 0.8);
+        }
+        .hero__title { 
+            font-size: 2.8rem; 
+            margin: 15px 0 5px 0; 
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(16, 124, 16, 0.7);
+        }
+        .hero__title .x { color: #107c10; }
+        .hero__subtitle {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .hero__nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .nav__btn {
+            background-color: #107c10;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(16, 124, 16, 0.4);
+        }
+        .nav__btn:hover {
+            background-color: #129a12;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(16, 124, 16, 0.8);
+        }
+
+        .section { padding: 40px 10px; max-width: 1000px; margin: 0 auto; }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 15px; 
+        }
+        
+        .card { 
+            background: rgba(26, 26, 26, 0.9); 
+            border-radius: 8px; 
+            border: 1px solid #107c10; 
+            display: flex; 
+            flex-direction: column; 
+            overflow: hidden; 
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(16, 124, 16, 0.5);
+        }
+        .card__art { position: relative; }
+        .card__art img { width: 100%; height: auto; display: block; aspect-ratio: 3/4; object-fit: cover; }
+        .card__overlay { display: flex; gap: 5px; padding: 8px; background: #1a1a1a; }
+        .card__btn { flex: 1; padding: 6px 4px; border: none; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 3px; font-size: 0.75rem; text-decoration: none; color: white; font-weight: bold; }
+        .card__btn--dl { background: #107c10; }
+        .card__btn--dl:hover { background: #129a12; }
+        .card__btn--gp { background: #333; border: 1px solid #555; }
+        .card__btn--gp:hover { background: #444; }
+        
+        .card__title { font-size: 0.85rem; padding: 8px 5px 0; margin: 0; text-align: center; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .card__genre { text-align: center; font-size: 0.75rem; color: #107c10; padding: 3px 0 10px; font-weight: bold; }
+        .card__novo { position: absolute; top: 8px; left: 8px; background: #107c10; color: #fff; padding: 2px 6px; font-size: 0.65rem; border-radius: 4px; z-index: 1; font-weight: bold; box-shadow: 0 0 8px rgba(0,0,0,0.8); }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            margin: 30px auto;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            padding: 0 10px;
+        }
+
+        .page-btn {
+            background: rgba(26, 26, 26, 0.9);
+            color: #107c10;
+            border: 1px solid #107c10;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .page-btn:hover, .page-btn.active {
+            background-color: #107c10;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(16, 124, 16, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            .grid { gap: 8px; }
+            .card__title { font-size: 0.75rem; }
+            .card__btn { font-size: 0.65rem; padding: 5px 2px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <img class="hero__logo" src="https://meusjogosde360.com.br/wp-content/uploads/2026/06/cropped-Captura-de-tela-2026-06-15-100152-Photoroom.png" alt="Rincão Games">
+    <h1 class="hero__title"><span class="x">RINCÃO</span> GAMES</h1>
+    <p class="hero__subtitle">Coleção Digital Exclusiva para Xbox 360</p>
+    
+    <div class="hero__nav">
+        <a href="https://wa.me/5541988958854?text=Olá,%20gostaria%20de%20ver%20o%20catálogo%20completo!" target="_blank" class="nav__btn">📱 Catálogo Completo</a>
+        <a href="https://wa.me/5541988958854?text=Gostaria%20de%20pedir%20um%20jogo%20que%20não%20está%20no%20site" target="_blank" class="nav__btn">🎮 Encomendar Jogo</a>
+    </div>
+</section>
+
+<section class="section">
+    <div class="grid" id="gamesContainer"></div>
+    <div class="pagination" id="pagination"></div>
+</section>
+
+<script>
+    const jogos = [
+        {
+            nome: "007: Quantum of Solace",
+            genero: "Ação",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/007-Quantum-of-Solace-USA-Europe-EnFr.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: 007 Quantum of Solace",
+            gameplay: "https://www.youtube.com/watch?v=j8AZMtidhvo",
+            novo: false
+        },
+        {
+            nome: "50 Cent Blood on The Sand",
+            genero: "Tiro",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/50-Cent-Blood-on-the-Sand-USA-Europe-EnFrDe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: 50 Cent Blood on The Sand",
+            gameplay: "https://www.youtube.com/watch?v=OttV6xEn3GA",
+            novo: true
+        },
+        {
+            nome: "Bully: Scholarship Edition",
+            genero: "Aventura",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Bully-Scholarship-Edition-USA-EnFrDeEsIt.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Bully: Scholarship Edition",
+            gameplay: "https://www.youtube.com/watch?v=i50rKgxXdf4",
+            novo: false
+        },
+        {
+            nome: "Burnout Revenge Premium",
+            genero: "Corrida",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Burnout-Revenge-USA.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Burnout Revenge Premium",
+            gameplay: "https://www.youtube.com/watch?v=ehYn6VHOm7g",
+            novo: false
+        },
+        {
+            nome: "Cabelas African Adventures",
+            genero: "Esportes",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Cabelas-African-Adventures-USA.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Cabelas African Adventures",
+            gameplay: "https://youtu.be/yibIHy-ai7k",
+            novo: false
+        },
+        {
+            nome: "Call of Duty 2",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-2-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty 2",
+            gameplay: "https://www.youtube.com/watch?v=czW0Lrh6_Hw",
+            novo: false
+        },
+        {
+            nome: "Call of Duty 3",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-3-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty 3",
+            gameplay: "https://www.youtube.com/watch?v=xmsU_FmeGmU",
+            novo: false
+        },
+        {
+            nome: "Call of Duty 4: Modern Warfare",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-4-Modern-Warfare-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty 4: Modern Warfare",
+            gameplay: "https://www.youtube.com/watch?v=0XcwAPIXbG8",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Advanced Warfare",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Advanced-Warfare-USA-Europe-EnFrDeEsItPtPlRu-Install-Disc.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Advanced Warfare",
+            gameplay: "https://www.youtube.com/watch?v=9G-XqvdPTDk",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Black Ops I",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Black-Ops-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Black Ops I",
+            gameplay: "https://www.youtube.com/watch?v=1apGRqkfqoc",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Black Ops II",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/call-of-duty-black-ops-ii-dublado-em-pt-br.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Black Ops II",
+            gameplay: "https://www.youtube.com/watch?v=qgI7Ffi1_Rc",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Ghosts",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Ghosts-USA-Europe-EnFrDeEsItPtPlRu-Disc-2-Install-Disc.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Ghosts",
+            gameplay: "https://www.youtube.com/watch?v=oEh8CabybJ8",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Modern Warfare 2",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Modern-Warfare-2-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Modern Warfare 2",
+            gameplay: "https://www.youtube.com/watch?v=DYCGakV61_c",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: Modern Warfare 3",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Modern-Warfare-3-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: Modern Warfare 3",
+            gameplay: "https://www.youtube.com/watch?v=LCvdwROhRwI",
+            novo: false
+        },
+        {
+            nome: "Call of Duty: World at War",
+            genero: "FPS",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-World-at-War-USA-Europe.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Call of Duty: World at War",
+            gameplay: "https://www.youtube.com/watch?v=HAM9bdACmzk",
+            novo: false
+        },
+        {
+            nome: "Castlevania Lords of Shadow 2 (PT-BR)",
+            genero: "Ação",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/Castlevania-Lords-of-Shadow-2-USA-Europe-EnFrDeEsItPt.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Castlevania Lords of Shadow 2",
+            gameplay: "https://www.youtube.com/watch?v=RhtWuD4H0vQ",
+            novo: true
+        },
+        {
+            nome: "Castlevania: Lords of Shadow",
+            genero: "Aventura",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Castlevania-Lords-of-Shadow-USA-Europe-EnFrDeEsIt-Disc-2.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Castlevania: Lords of Shadow",
+            gameplay: "https://www.youtube.com/watch?v=JSGWfo3eNts",
+            novo: false
+        },
+        {
+            nome: "Chaves Kart (DUBLADO PT-BR)",
+            genero: "Corrida",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/chaves-kart-dublado-pt-br.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Chaves Kart",
+            gameplay: "https://www.youtube.com/watch?v=faDjmfDgzBM",
+            novo: false
+        },
+        {
+            nome: "Condemned 2 Bloodshot",
+            genero: "Terror",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Condemned-2-Bloodshot-USA-Europe-EnFrEsIt.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Condemned 2 Bloodshot",
+            gameplay: "https://youtu.be/W67xN-Z__p8",
+            novo: false
+        },
+        {
+            nome: "Ultimate Spider-Man (Espanhol) (Xbox Classico)",
+            genero: "Mundo Aberto",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/spiderd.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Ultimate Spider-Man (Espanhol) (Xbox Classico)",
+            gameplay: "https://www.youtube.com/watch?v=V6Dh0yHtY0A",
+            novo: true
+        },
+        {
+            nome: "Crysis 1 (PT-BR) (Nova Tradução)",
+            genero: "Tiro",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/crysis-1.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Crysis 1 (PT-BR)",
+            gameplay: "https://www.youtube.com/watch?v=WUhUki9uRuc",
+            novo: true
+        },
+        {
+            nome: "FC 26 (Atualizado Agosto/2026) (FIFA 26)",
+            genero: "Esportes",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/fcf26.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: FC 26",
+            gameplay: "https://youtu.be/0SDcEHjXX8g",
+            novo: true
+        },
+        {
+            nome: "PES 2026 (Atualização AGOSTO/2026) (Exclusivo)",
+            genero: "Esportes",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/pes-26-coisas-de-android.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: PES 2026",
+            gameplay: "https://youtu.be/oQeLdHp6Nm8",
+            novo: true
+        },
+        {
+            nome: "PES 2013 (Versão Licenciado de Época)",
+            genero: "Esportes",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES13.webp",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: PES 2013",
+            gameplay: "https://www.youtube.com/watch?v=faDjmfDgzBM",
+            novo: true
+        },
+        {
+            nome: "Nascar 2015",
+            genero: "Corrida",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/NASCAR-15-USA.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Nascar 2015",
+            gameplay: "https://www.youtube.com/watch?v=2a2TOhyFxSo",
+            novo: true
+        },
+        {
+            nome: "Nascar Unleashed",
+            genero: "Corrida",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/NASCAR-Unleashed-USA.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Nascar Unleashed",
+            gameplay: "https://www.youtube.com/watch?v=paaedsXfL18",
+            novo: true
+        },
+        {
+            nome: "Devil May Cry 4 (PT-BR)",
+            genero: "Luta",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Devil-May-Cry-4-USA-Europe-EnFrDeEsIt.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Devil May Cry 4 (PT-BR)",
+            gameplay: "https://www.youtube.com/watch?v=k9jH0zlPzRk",
+            novo: true
+        },
+        {
+            nome: "Army Of Two The Devil Cartel",
+            genero: "Tiro",
+            imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Army-of-Two-The-Devils-Cartel-USA-Europe-EnFrEs.png",
+            download: "https://wa.me/5541988958854?text=Quero o jogo: Army Of Two The Devil Cartel",
+            gameplay: "https://www.youtube.com/watch?v=tMhtloBhLMg",
+            novo: true
+        },    {
+        nome: "BOMBA PATCH 2006 (PES 2006)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/22222.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20BOMBA%20PATCH%202006%20(PES%202006)",
+        gameplay: "https://www.youtube.com/watch?v=RmwabMS72c0",
+        novo: true
+    },
+    {
+        nome: "Castlevania Lords of Shadow 2 (PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/Castlevania-Lords-of-Shadow-2-USA-Europe-EnFrDeEsItPt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Castlevania%20Lords%20of%20Shadow%202%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=RhtWuD4H0vQ",
+        novo: true
+    },
+    {
+        nome: "Resident Evil 0 HD (PT-BR)",
+        genero: "Terror",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/TYTYTY.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Resident%20Evil%200%20HD%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=bgL6TyUj_eQ",
+        novo: true
+    },
+    {
+        nome: "Resident Evil 1 HD Remaster (PT-BR)",
+        genero: "Terror",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/Gemini_Generated_Image_yl4osdyl4osdyl4o-2.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Resident%20Evil%201%20HD%20Remaster%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=qUGytmrAqzk",
+        novo: true
+    },
+    {
+        nome: "FIFA 08",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/FIFA-Soccer-08-USA.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20FIFA%2008",
+        gameplay: "https://www.youtube.com/watch?v=1QE7rJrLq4k",
+        novo: true
+    },    {
+        nome: "Dragon Ball Z Budokai: HD Collection",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Dragon-Ball-Z-Budokai-HD-Collection-USA.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Dragon%20Ball%20Z%20Budokai:%20HD%20Collection",
+        gameplay: "https://www.youtube.com/watch?v=H6NFry2BwsY",
+        novo: true
+    },
+    {
+        nome: "Mortal Kombat 9 (Todos os Personagens + Mods) (PT-BR)",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Mortal-Kombat-USA-Europe-EnFrDeEsItPt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Mortal%20Kombat%209%20(Todos%20os%20Personagens%20+%20Mods)%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=OBeC2371aw4",
+        novo: true
+    },
+    {
+        nome: "Red Dead Redemption (PT-BR) (Complete Edition)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Red-Dead-Redemption-World-EnFrDeEsIt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Red%20Dead%20Redemption%20(PT-BR)%20(Complete%20Edition)",
+        gameplay: "https://www.youtube.com/watch?v=O0g9cs27MoQ",
+        novo: true
+    },
+    {
+        nome: "PES 2026 (Copa do Mundo 2026) Base PES 18",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/pes-2o26-copa-do-mundo-2026-base-pes-18.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20PES%202026%20(Copa%20do%20Mundo%202026)%20Base%20PES%2018",
+        gameplay: "",
+        novo: true
+    },    {
+        nome: "Asura's Wrath (PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/themes/x360-theme/assets/placeholder.svg",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Asura's%20Wrath%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=eylG7BE6tJM",
+        novo: true
+    },
+    {
+        nome: "Avatar: The Game (Legendado PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/avatar-the-game-legendado-pt-br.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Avatar:%20The%20Game%20(Legendado%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=fyq5nfjzISA",
+        novo: true
+    },
+    {
+        nome: "Avatar: The Last Airbender (The Burning Earth)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/avatar-the-last-airbender-the-burning-earth.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Avatar:%20The%20Last%20Airbender%20(The%20Burning%20Earth)",
+        gameplay: "https://www.youtube.com/watch?v=GTjRQW1ho78",
+        novo: true
+    },
+    {
+        nome: "Avatar: The Legend of Korra (Legendado PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/avatar-the-legend-of-korra-legendado-pt-br.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Avatar:%20The%20Legend%20of%20Korra%20(Legendado%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=7XG-3gJRrUg",
+        novo: true
+    },
+    {
+        nome: "Avatar: The Last Airbender",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/avatar-thelast-airbender.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Avatar:%20The%20Last%20Airbender",
+        gameplay: "",
+        novo: true
+    },    {
+        nome: "Binary Domain",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Binary-Domain-USA.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Binary%20Domain",
+        gameplay: "https://youtu.be/D-GCiMxO_Gk?si=tEoHRz4c9L3Xq0aI",
+        novo: true
+    },
+    {
+        nome: "BioShock (LEGENDADO PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/BioShock-World-EnFrDeEsIt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20BioShock%20(LEGENDADO%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=EfUk3S4GZyU",
+        novo: true
+    },
+    {
+        nome: "BioShock 2 (LEGENDADO PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/BioShock-2-USA-Europe-EnFrEs.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20BioShock%202%20(LEGENDADO%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=IZiMdvryIEI",
+        novo: true
+    },
+    {
+        nome: "BioShock Infinite (Legendado PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/BioShock-Infinite-USA-Europe-EnFrDeEsItPt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20BioShock%20Infinite%20(Legendado%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=yYJxgVNtOkI",
+        novo: true
+    },    {
+        nome: "Call of Duty 4: Modern Warfare",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-4-Modern-Warfare-USA-Europe.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Call%20of%20Duty%204:%20Modern%20Warfare",
+        gameplay: "https://www.youtube.com/watch?v=0XcwAPIXbG8",
+        novo: true
+    },
+    {
+        nome: "Call of Duty: Advanced Warfare (DUBLADO EM PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Advanced-Warfare-USA-Europe-EnFrDeEsItPtPlRu-Install-Disc.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Call%20of%20Duty:%20Advanced%20Warfare%20(DUBLADO%20EM%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=9G-XqvdPTDk",
+        novo: true
+    },
+    {
+        nome: "Call Of Duty: Black Ops I",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Black-Ops-USA-Europe.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Call%20Of%20Duty:%20Black%20Ops%20I",
+        gameplay: "https://www.youtube.com/watch?v=1apGRqkfqoc",
+        novo: true
+    },
+    {
+        nome: "Call of Duty: Black Ops II (DUBLADO EM PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/call-of-duty-black-ops-ii-dublado-em-pt-br.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Call%20of%20Duty:%20Black%20Ops%20II%20(DUBLADO%20EM%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=qgI7Ffi1_Rc",
+        novo: true
+    },
+    {
+        nome: "Call of Duty: Ghosts (DUBLADO EM PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Call-of-Duty-Ghosts-USA-Europe-EnFrDeEsItPtPlRu-Disc-2-Install-Disc.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Call%20of%20Duty:%20Ghosts%20(DUBLADO%20EM%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=oEh8CabybJ8",
+        novo: true
+    },    {
+        nome: "GTA V COM MOD MENU (SENSACIONAL) (PT-BR)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/gta-v-com-mod-menu-sensacional-pt-br.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20GTA%20V%20COM%20MOD%20MENU%20(SENSACIONAL)%20(PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=5VYumqlo5Mo",
+        novo: false
+    },
+    {
+        nome: "GTA VICE CITY (DUBLADO) (Xbox Classico)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/gta-vice-city-dublado-xbox-classico.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20GTA%20VICE%20CITY%20(DUBLADO)%20(Xbox%20Classico)",
+        gameplay: "https://www.youtube.com/watch?v=IKOYuQuwg-U",
+        novo: false
+    },
+    {
+        nome: "GTA: San Andreas HD (Legendado PT-BR)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/Grand-Theft-Auto-San-Andreas-USA-EnFrDeEsIt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20GTA:%20San%20Andreas%20HD%20(Legendado%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=IK9TtyGjNO8",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero II",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Guitar-Hero-II-USA.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20II",
+        gameplay: "https://www.youtube.com/watch?v=--2NeGSbCPo",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero III",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/guitar-hero-iii.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20III",
+        gameplay: "https://www.youtube.com/watch?v=cjDYHtpui-M",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero III: Brazukas",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/ChatGPT-Image-23-de-jun.-de-2026-18_58_46-Photoroom.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20III:%20Brazukas",
+        gameplay: "https://www.youtube.com/watch?v=0Qy77-FDpa8",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero Van Halen",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Guitar-Hero-Van-Halen-USA-EnFrDeEsIt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20Van%20Halen",
+        gameplay: "https://www.youtube.com/watch?v=w7ASTCsuvWk",
+        novo: true
+    },    {
+        nome: "Guitar Hero III",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/guitar-hero-iii.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20III",
+        gameplay: "https://www.youtube.com/watch?v=cjDYHtpui-M",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero III: Brazukas",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/ChatGPT-Image-23-de-jun.-de-2026-18_58_46-Photoroom.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20III:%20Brazukas",
+        gameplay: "https://www.youtube.com/watch?v=0Qy77-FDpa8",
+        novo: false
+    },
+    {
+        nome: "Guitar Hero Van Halen",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Guitar-Hero-Van-Halen-USA-EnFrDeEsIt.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero%20Van%20Halen",
+        gameplay: "https://www.youtube.com/watch?v=w7ASTCsuvWk",
+        novo: true
+    },
+    {
+        nome: "Guitar Hero: Aerosmith",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Guitar-Hero-Aerosmith-USA-Europe.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Guitar%20Hero:%20Aerosmith",
+        gameplay: "https://www.youtube.com/watch?v=hVzf4pZwBkY",
+        novo: false
+    },
+    {
+        nome: "Halo 3 (DUBLADO PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Halo-3-USA-Europe-EnJaFrDeEsItPtZhKo.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Halo%203%20(DUBLADO%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=WmfG0iNXe6Y",
+        novo: false
+    },
+    {
+        nome: "Halo 4 (DUBLADO PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Halo-4-World-EnJaFrDeEsItNlPtNoDaFiZhKoPlRu-Disc-2.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Halo%204%20(DUBLADO%20PT-BR)",
+        gameplay: "https://www.youtube.com/watch?v=H4b6VTWi-uA",
+        novo: false
+    },    {
+        nome: "Harry Potter e a Ordem da Fênix",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/harry-potter-e-a-ordem-da-fenix.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Harry%20Potter%20e%20a%20Ordem%20da%20F%C3%AAnix",
+        gameplay: "https://www.youtube.com/watch?v=ublcdat8qfI",
+        novo: false
+    },
+    {
+        nome: "Hitman Absolution",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Hitman-Absolution-USA-Rev-1.png",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Hitman%20Absolution",
+        gameplay: "https://www.youtube.com/watch?v=IXhGKPITNtg",
+        novo: false
+    },
+    {
+        nome: "Hot Wheels: O Melhor Piloto Do Mundo (Dublado)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/Hot-Wheels-Worlds-Best-Driver-USA.webp",
+        download: "https://wa.me/5541988958854?text=Quero%20o%20jogo:%20Hot%20Wheels:%20O%20Melhor%20Piloto%20Do%20Mundo%20(Dublado)",
+        gameplay: "",
+        novo: true
+    },    {
+        nome: "Life is Strange (PT-BR)",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/themes/x360-theme/assets/placeholder.svg", // Imagem cortada no HTML, ajuste a URL se necessário
+        download: "https://meusjogosde360.com.br/?x360_dl=218&p=0",
+        gameplay: "https://www.youtube.com/watch?v=LthXpkP2uTc",
+        novo: false
+    },
+    {
+        nome: "Limbo (Legendado PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/limbo-legendado-pt-br.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=219&p=0",
+        gameplay: "https://www.youtube.com/watch?v=AjY6i3x2L1E&list=PLE8BA803FC71C5DC6",
+        novo: false
+    },
+    {
+        nome: "Lollipop Chainsaw",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Lollipop-Chainsaw-USA-Europe-EnFrDeEsItPtRu.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=220&p=0",
+        gameplay: "https://youtu.be/kvRu-mXOPyI?si=ZiMwIL42ycgFCDTJ",
+        novo: false
+    },
+    {
+        nome: "Lost Planet 1",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/lost-planet-1.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=221&p=0",
+        gameplay: "https://www.youtube.com/watch?v=eYUowpxkreg&pp=ygUUTG9zdCBQbGFuZXQgeGJveCAzNjA%3D",
+        novo: false
+    },
+    {
+        nome: "Lost Planet 2",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Lost-Planet-2-World-EnJaFrDeEsItKo.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=222&p=0",
+        gameplay: "https://www.youtube.com/watch?v=OlYkps1kQe8&pp=ygUWTG9zdCBQbGFuZXQgMiB4Ym94IDM2MNIHCQkDCwGHKiGM7w%3D%3D",
+        novo: false
+    },
+    {
+        nome: "Lost Planet 3",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Lost-Planet-3-World-EnJaFrDeEsItPtPlRu.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=223&p=0",
+        gameplay: "https://www.youtube.com/watch?v=XblHB833RZQ&pp=ygUWTG9zdCBQbGFuZXQgMyB4Ym94IDM2MA%3D%3D",
+        novo: false
+    },
+    {
+        nome: "Madagascar 2",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/madagascar-2.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=224&p=0",
+        gameplay: "https://www.youtube.com/watch?v=nPSVHlHxUdo&pp=ygUVbWFkYWdhc2NhciAyIHhib3ggMzYw",
+        novo: false
+    },
+    {
+        nome: "Mafia II (Legendado PT-BR)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Mafia-II-USA-Europe-EnFrEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=225&p=0",
+        gameplay: "https://www.youtube.com/watch?v=TqqtxBiXVdA&list=PL86493B24E9B18DBE",
+        novo: false
+    },
+    {
+        nome: "Magrunner Dark Pulse",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/magrunner-dark-pulse.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=226&p=0",
+        gameplay: "https://youtu.be/0MIG-hje0lY?si=czbe-Emy5cliL_KB",
+        novo: false
+    },
+    {
+        nome: "Marvel Avengers Battle for Earth",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Marvel-The-Avengers-Battle-for-Earth-USA-Europe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=227&p=0",
+        gameplay: "https://youtu.be/wvjzXkb71NU?si=RVrfoG7cHroKAY3E",
+        novo: false
+    },    {
+        nome: "Mercenaries 2 World in Flames",
+        genero: "Ação",
+        imagem: "", // A tag <img> deste primeiro item foi cortada no início do trecho fornecido
+        download: "https://meusjogosde360.com.br/?x360_dl=238&p=0",
+        gameplay: "https://www.youtube.com/watch?v=oY5uJY57WAw",
+        novo: false
+    },
+    {
+        nome: "Metal Gear Rising: Revengeance (PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Metal-Gear-Rising-Revengeance-USA-Europe-EnJaFrDeEsItPt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=239&p=0",
+        gameplay: "https://www.youtube.com/watch?v=5l6AhiELS9g",
+        novo: false
+    },
+    {
+        nome: "Metal Gear Solid V: The Phantom Pain (Legendado PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Metal-Gear-Solid-V-The-Phantom-Pain-USA-Europe-EnJaFrDeEsItPtRu-Disc-2.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=240&p=0",
+        gameplay: "https://www.youtube.com/watch?v=eWZbHEyJk-I",
+        novo: false
+    },
+    {
+        nome: "Metal Slug XX",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/metal-slug-xx.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=241&p=0",
+        gameplay: "https://youtu.be/-yTCVpWsJoE?si=QR18c2rvH7xmpDOn",
+        novo: false
+    },
+    {
+        nome: "Metro Last Light (PT-BR)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Metro-Last-Light-USA-Korea-EnFrDeEsItNlPlRuCs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=242&p=0",
+        gameplay: "https://www.youtube.com/watch?v=isUSVOed-7I",
+        novo: false
+    },
+    {
+        nome: "Michael Jackson The Experience (Kinect)",
+        genero: "Jogos para Kinect",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Michael-Jackson-The-Experience-USA-Europe-EnFrDeEsIt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=243&p=0",
+        gameplay: "https://www.youtube.com/watch?v=GPIfHv2QkRk&list=PLEgndAp0qkeJRo7rpiHXqySznGaKNUthO",
+        novo: false
+    },
+    {
+        nome: "Middle-Earth: Shadow of Mordor (Dublado)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Middle-Earth-Shadow-of-Mordor-USA-EnFrDeEsItPlRu-Disc-2-Rev-1.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=244&p=0",
+        gameplay: "https://www.youtube.com/watch?v=ArkfFoOWLwQ",
+        novo: false
+    },
+    {
+        nome: "Midnight Club 3 Dub Edition (xbox clássico)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/midnight-club-3-dub-edition-xbox-classico.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=245&p=0",
+        gameplay: "https://www.youtube.com/watch?v=dlbbM6OcG6s&pp=ygUsTWlkbmlnaHQgQ2x1YiAzIER1YiBFZGl0aW9uICh4Ym94IGNsw6Fzc2ljbyk%3D",
+        novo: false
+    },
+    {
+        nome: "Midnight Club: Los Angeles",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Midnight-Club-Los-Angeles-Complete-Edition-USA-Europe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=246&p=0",
+        gameplay: "https://www.youtube.com/watch?v=RPcULYlSbqE",
+        novo: false
+    },    {
+        nome: "Naruto Storm 3 Full Burst",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/naruto-storm-3-full-burst.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=263&p=0",
+        gameplay: "https://www.youtube.com/watch?v=OkjqPlPzU-U&list=PLlL2mUaHSsPClpBlBYI_lMhPMsr31J-2k",
+        novo: false
+    },
+    {
+        nome: "Naruto Storm 4 MOD (Legendado PT-BR)",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/naruto-storm-4.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=264&p=0",
+        gameplay: "https://youtu.be/yxodbVEGZLU",
+        novo: false
+    },
+    {
+        nome: "Naruto Storm GENERATIONS (PT-BR)",
+        genero: "Luta",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/naruto-storm-generations-pt-br.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=265&p=0",
+        gameplay: "https://www.youtube.com/watch?v=jr45z0lZKQU",
+        novo: false
+    },
+    {
+        nome: "Nascar 2015",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/NASCAR-15-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=659&p=0",
+        gameplay: "https://www.youtube.com/watch?v=2a2TOhyFxSo&pp=ygUdbmFzY2FyIDIwMTUgeGJveCAzNjAgZ2FtZXBsYXk%3D",
+        novo: true
+    },
+    {
+        nome: "Nascar Unleashed",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/NASCAR-Unleashed-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=657&p=0", // Extraído do padrão data-id="657"
+        gameplay: "", // Cortado no trecho HTML fornecido
+        novo: true
+    },    {
+        nome: "NBA 2K18 (Último jogo de Basquete)",
+        genero: "Esportes",
+        imagem: "", // Imagem cortada no início do trecho fornecido
+        download: "https://meusjogosde360.com.br/?x360_dl=266&p=0",
+        gameplay: "https://www.youtube.com/watch?v=Gk8YgijVHjw",
+        novo: false
+    },
+    {
+        nome: "Need For Speed M0ST Wanted Black Edition",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/need-for-speed-m0st-wanted-black-edition.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=267&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CW5N45mqTgo",
+        novo: false
+    },
+    {
+        nome: "Need For Speed Most Wanted 2005 (PT-BR)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/need-for-speed-most-wanted-2005-pt-br.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=268&p=0",
+        gameplay: "https://youtu.be/qXBpmj80vaQ",
+        novo: false
+    },
+    {
+        nome: "Need For Speed Underground 2 (DUB PT-BR) (Xbox Classico)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/1-1.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=269&p=0",
+        gameplay: "https://www.youtube.com/watch?v=K5Uo5OPdo9w",
+        novo: false
+    },
+    {
+        nome: "Need For Speed Underground I (PT-BR) (Xbox Classico)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/need-for-speed-underground-i-pt-br-xbox-classico.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=270&p=0", // Inferred from data-id="270"
+        gameplay: "", // Cortado no trecho HTML fornecido
+        novo: false
+    },    {
+        nome: "Need for Speed: Hot Pursuit",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Need-for-Speed-Hot-Pursuit-USA-EnFrEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=272&p=0",
+        gameplay: "https://www.youtube.com/watch?v=8R_jQ1nhWww",
+        novo: false
+    },
+    {
+        nome: "Need for Speed: Most Wanted (Legendado PT-BR)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Need-for-Speed-Most-Wanted-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=273&p=0",
+        gameplay: "https://www.youtube.com/watch?v=2FpmFuM98Zw",
+        novo: false
+    },
+    {
+        nome: "Need for Speed: Most Wanted 2012 (Legendado PT-BR)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/Need-for-Speed-Most-Wanted-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=274&p=0",
+        gameplay: "https://www.youtube.com/watch?v=6zUXzyOOK5g",
+        novo: false
+    },
+    {
+        nome: "Need For Speed: Pro Street",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Need-for-Speed-ProStreet-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=484&p=0",
+        gameplay: "https://www.youtube.com/watch?v=tAa0AL1y40I",
+        novo: true
+    },
+    {
+        nome: "Need for Speed: Rivals (DUBLADO PT-BR)",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Need-for-Speed-Rivals-USA-Europe-EnJaFrDeEsItNlPtZhPlRu.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=275&p=0",
+        gameplay: "https://www.youtube.com/watch?v=X59Xh9SLYe4",
+        novo: false
+    },
+    {
+        nome: "NEED FOR SPEED: THE RUN",
+        genero: "Corrida",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Need-for-Speed-The-Run-USA-EnFrEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=486&p=0",
+        gameplay: "https://www.youtube.com/watch?v=ywdwschVbe4",
+        novo: true
+    },
+    {
+        nome: "Nier",
+        genero: "RPG",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Nier-USA-Europe-EnJaFrDe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=276&p=0",
+        gameplay: "https://youtu.be/Be9yZNeGEUU?si=_T9QzyEtfaK3sztY",
+        novo: false
+    },    {
+        nome: "PAYPAL 2 (Premium edition)",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/paypal-2-premium-edition.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=281&p=0",
+        gameplay: "https://www.youtube.com/watch?v=9_iJ7Cqiqrg",
+        novo: false
+    },
+    {
+        nome: "Perfect Dark Zero",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Perfect-Dark-Zero-USA-EnFrEs-Rev-1.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=282&p=0",
+        gameplay: "https://youtu.be/a4ZefL10CzU?si=Gae4jOjp57Hw8HW2",
+        novo: false
+    },
+    {
+        nome: "PES 2010 Edição Brazukas Ídolos (PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/pes-2010-edicao-brazukas-idolos-pt-br.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=283&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CsF8_trpziM",
+        novo: false
+    },
+    {
+        nome: "PES 2012 (TUDO LICENCIADO)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2012-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=284&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CG9b5G5jxTw&t=1014s",
+        novo: false
+    },
+    {
+        nome: "PES 2013 (PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2013-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=285&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CT1-X9PD0VA",
+        novo: false
+    },
+    {
+        nome: "PES 2013 (Versão Licenciado de Época)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES13.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=2227&p=0",
+        gameplay: "https://www.youtube.com/watch?v=AZZkqKcTrmM",
+        novo: true
+    },
+    {
+        nome: "Pes 2016 (DUBLADO PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2016-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=566&p=0",
+        gameplay: "https://www.youtube.com/watch?v=k22aJapOlok&pp=ygURUEVTIDIwMTYgeGJveCAzNjA%3D",
+        novo: true
+    },
+    {
+        nome: "Ninja Blade",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Ninja-Blade-World-EnJaFrDeEsItZhKoPlRu.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=277&p=0",
+        gameplay: "https://youtu.be/TvXtvB5g_V4?si=wD_ix1ZpNpzUZkgq",
+        novo: false
+    },    {
+        nome: "PAYPAL 2 (Premium edition)",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/paypal-2-premium-edition.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=281&p=0",
+        gameplay: "https://www.youtube.com/watch?v=9_iJ7Cqiqrg",
+        novo: false
+    },
+    {
+        nome: "Perfect Dark Zero",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Perfect-Dark-Zero-USA-EnFrEs-Rev-1.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=282&p=0",
+        gameplay: "https://youtu.be/a4ZefL10CzU?si=Gae4jOjp57Hw8HW2",
+        novo: false
+    },
+    {
+        nome: "PES 2010 Edição Brazukas Ídolos (PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/pes-2010-edicao-brazukas-idolos-pt-br.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=283&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CsF8_trpziM",
+        novo: false
+    },
+    {
+        nome: "PES 2012 (TUDO LICENCIADO)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2012-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=284&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CG9b5G5jxTw&t=1014s",
+        novo: false
+    },
+    {
+        nome: "PES 2013 (PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2013-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=285&p=0",
+        gameplay: "https://www.youtube.com/watch?v=CT1-X9PD0VA",
+        novo: false
+    },
+    {
+        nome: "PES 2013 (Versão Licenciado de Época)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES13.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=2227&p=0",
+        gameplay: "https://www.youtube.com/watch?v=AZZkqKcTrmM",
+        novo: true
+    },
+    {
+        nome: "Pes 2016 (DUBLADO PT-BR)",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/PES-2016-Pro-Evolution-Soccer-USA-EnEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=566&p=0",
+        gameplay: "https://www.youtube.com/watch?v=k22aJapOlok&pp=ygURUEVTIDIwMTYgeGJveCAzNjA%3D",
+        novo: true
+    },    {
+        nome: "Quake 4",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Quake-4-USA-Europe-EnFrEsIt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=298&p=0",
+        gameplay: "https://youtu.be/-lah7jLGKK8?si=XqKo8QUy64C9vKdz",
+        novo: false
+    },
+    {
+        nome: "R.I.P.D. The Game",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/r-i-p-d-the-game.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=299&p=0",
+        gameplay: "https://youtu.be/sJ-NXFXWRQA?si=w2o1sfyz28jsp_Y1",
+        novo: false
+    },
+    {
+        nome: "Ratatouille",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/Disney-Pixar-Ratatouille-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=300&p=0",
+        gameplay: "https://www.youtube.com/watch?v=9agv9yMnkdk&list=PLrXlEm4MgsbM5iuBKlHFaS94CxAdFKLr2",
+        novo: false
+    },
+    {
+        nome: "Rayman Legends",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Rayman-Legends-USA-Europe-EnFrDeEsItNlPtFi.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=301&p=0",
+        gameplay: "https://www.youtube.com/watch?v=tXUWD9K-IMw",
+        novo: false
+    },
+    {
+        nome: "Rayman Legends – DUBLADO (PT-BR)",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/RAYMAN-LEGENDS.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=545&p=0",
+        gameplay: "https://www.youtube.com/watch?v=T4k8MrBqxdA",
+        novo: true
+    },
+    {
+        nome: "Rayman Origins",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Rayman-Origins-USA-Europe-EnFrDeEsItNlPt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=302&p=0",
+        gameplay: "https://www.youtube.com/watch?v=hLUSufsiP0o",
+        novo: false
+    },
+    {
+        nome: "RAYMAN ORIGINS – (PT-BR)",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/RAYMAN-1.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=548&p=0",
+        gameplay: "https://www.youtube.com/watch?v=qxyQMkNR-7w",
+        novo: true
+    },
+    {
+        nome: "Red Dead REDEMPTI0N (PT-BR) (Complete Edition)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Red-Dead-Redemption-World-EnFrDeEsIt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=303&p=0",
+        gameplay: "https://www.youtube.com/watch?v=O0g9cs27MoQ&list=PLsLyUHZ1iI64WGdL_O_JAyHSZ0_Zo8GD9",
+        novo: false
+    },
+    {
+        nome: "Red Faction Armageddon",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Red-Faction-Armageddon-World-EnFrDeEsItRu.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=304&p=0",
+        gameplay: "https://youtu.be/Khdet0qM3kw?si=EoskVKw3yHLawPSr",
+        novo: false
+    },    {
+        nome: "Shrek Para Sempre",
+        genero: "Plataforma",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/shrek-para-sempre.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=321&p=0",
+        gameplay: "https://www.youtube.com/watch?v=iOrdD01h07Q&list=PLrXlEm4MgsbPa69AdktRXZEa00Kj7HHt1",
+        novo: false
+    },
+    {
+        nome: "Silent Hill HD Collection",
+        genero: "Terror",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Silent-Hill-HD-Collection-USA-Europe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=322&p=0",
+        gameplay: "https://www.youtube.com/watch?v=smZrL0bF3AY&pp=ygUrU2lsZW50IEhpbGwgSEQgQ29sbGVjdGlvbiBYYm94IDM2MCBnYW1lcGxheQ%3D%3D",
+        novo: false
+    },
+    {
+        nome: "Simpson Hit And Run (Xbox Classico)",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/simpson-hit-and-run-xbox-classico.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=323&p=0",
+        gameplay: "https://www.youtube.com/watch?v=L4Xop6JH84E",
+        novo: false
+    },
+    {
+        nome: "Singularity",
+        genero: "Tiro",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Singularity-USA-Europe-EnFrEsIt.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=324&p=0",
+        gameplay: "https://youtu.be/P6MiskHzJko?si=vHvYk2TGHBlL62hK",
+        novo: false
+    },
+    {
+        nome: "Skate 3",
+        genero: "Esportes",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Skate.-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=325&p=0",
+        gameplay: "https://www.youtube.com/watch?v=A82iAUWhx64",
+        novo: false
+    },
+    {
+        nome: "Sleeping Dogs (Legendado PT-BR)",
+        genero: "Mundo Aberto",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Sleeping-Dogs-USA-EnFrEs.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=326&p=0",
+        gameplay: "https://www.youtube.com/watch?v=bBHPtWhe17U",
+        novo: false
+    },
+    {
+        nome: "Sniper Elite III (Legendado em PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Sniper-Elite-III-Ultimate-Edition-USA-Europe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=327&p=0",
+        gameplay: "https://www.youtube.com/watch?v=JVUhVJmSBH8",
+        novo: false
+    },
+    {
+        nome: "Sniper Elite V2 (DUBLADO em PT-BR)",
+        genero: "FPS",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Sniper-Elite-V2-Photoroom.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=328&p=0",
+        gameplay: "https://www.youtube.com/watch?v=VljtrWNkZiY",
+        novo: false
+    },    {
+        nome: "Spider Man 1 (Xbox Classico)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/222.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=336&p=0",
+        gameplay: "https://www.youtube.com/watch?v=uBtoV4kljP8",
+        novo: false
+    },
+    {
+        nome: "Spider Man 2 (Espanhol) (Xbox Classico)",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/spider-man-2-espanhol-xbox-classico.webp",
+        download: "https://meusjogosde360.com.br/?x360_dl=337&p=0",
+        gameplay: "https://www.youtube.com/watch?v=983PqSMJ1nU&t=1675s",
+        novo: false
+    },
+    {
+        nome: "Spider Man Edge Of Time",
+        genero: "Ação",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Spider-Man-Edge-of-Time-USA-Europe.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=338&p=0",
+        gameplay: "https://www.youtube.com/watch?v=Tp6j4hRf-Jk",
+        novo: false
+    },
+    {
+        nome: "Spider Man Friend Or Foe (PT-BR)",
+        genero: "Aventura",
+        imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Spider-Man-Friend-or-Foe-USA.png",
+        download: "https://meusjogosde360.com.br/?x360_dl=339&p=0",
+        gameplay: "https://www.youtube.com/watch?v=imXkkG_-UAc",
+        novo: false
+    },  {
+    nome: "Toy Story 3 (Dublado PT-BR)",
+    genero: "Aventura",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/06/Disney-Pixar-Toy-Story-3-USA-EnFrEs.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=378&p=0",
+    gameplay: "https://www.youtube.com/watch?v=zEjrwzB8TFY&list=PLYr_3-LVnbNMa6tEcH2pYDwUWXDVK7nSS",
+    novo: false
+  },
+  {
+    nome: "Transformers Fall of Cybertron",
+    genero: "Tiro",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Transformers-Fall-of-Cybertron-USA-EnFrDeEsIt.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=379&p=0",
+    gameplay: "https://youtu.be/lMfFm0XK-Mc?si=VFLG0slYQsidzq1r",
+    novo: false
+  },
+  {
+    nome: "Transformers: A Vingança dos Derrotados (PT-BR)",
+    genero: "Ação",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/Transformers-Revenge-of-the-Fallen-USA-Europe-EnFr.webp",
+    download: "https://meusjogosde360.com.br/?x360_dl=520&p=0",
+    gameplay: "https://www.youtube.com/watch?v=ou7l16k2SWw",
+    novo: true
+  },
+  {
+    nome: "Trials Evolution",
+    genero: "Corrida",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/trials-evolution.webp",
+    download: "https://meusjogosde360.com.br/?x360_dl=380&p=0",
+    gameplay: "https://www.youtube.com/watch?v=Z8wJBuzHy0g&pp=ygUiVHJpYWxzIEV2b2x1dGlvbiBYYm94IDM2MCBnYW1lcGxheQ%3D%3D",
+    novo: false
+  },
+  {
+    nome: "Tropico 5 (PT-BR)",
+    genero: "RPG",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Tropico-5-USA-Europe.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=381&p=0",
+    gameplay: "https://www.youtube.com/watch?v=8WZmyCvuPR8&pp=ygUSVHJvcGljbyA1IHhib3ggMzYw",
+    novo: false
+  },
+  {
+    nome: "Turning Point Fall of Liberty",
+    genero: "FPS",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Turning-Point-Fall-of-Liberty-USA-Europe-EnEsIt.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=382&p=0",
+    gameplay: "https://youtu.be/7oeY9kM76cQ?si=wraTVvfSkOiCT0k_",
+    novo: false
+  },
+  {
+    nome: "Turok",
+    genero: "Tiro",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Turok-USA-Europe.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=383&p=0",
+    gameplay: "https://youtu.be/aCNgUM5NlRY?si=Yfcho0WxFhjPLAoO",
+    novo: false
+  },
+  {
+    nome: "UFC 2026 (EDIÇÃO ESPECIAL)",
+    genero: "Luta",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/07/UFC.webp",
+    download: "https://meusjogosde360.com.br/?x360_dl=467&p=0",
+    gameplay: "",
+    novo: true
+  },  {
+    nome: "Warriors Orochi 1",
+    genero: "Ação",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/warriors-orochi-1.webp",
+    download: "https://meusjogosde360.com.br/?x360_dl=391&p=0",
+    gameplay: "https://youtu.be/aHN6gXzGoic?si=0V0YS9_mc2YxTMwU",
+    novo: false
+  },
+  {
+    nome: "Warriors Orochi 2",
+    genero: "Ação",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Warriors-Orochi-2-USA-EnFrDe.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=392&p=0",
+    gameplay: "https://youtu.be/Kw9uUS-K-3Q?si=SUVVUxndwRU2GhBe",
+    novo: false
+  },
+  {
+    nome: "Watch Dogs (DUBLADO PT-BR)",
+    genero: "Mundo Aberto",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/Watch_Dogs-USA-Europe-EnFrDeEsIt-Disc-2-Game-Disc.png",
+    download: "https://meusjogosde360.com.br/?x360_dl=393&p=0",
+    gameplay: "https://www.youtube.com/watch?v=Mmq7l27LVqU",
+    novo: false
+  },
+  {
+    nome: "Wipeout: Create & Crash",
+    genero: "Plataforma",
+    imagem: "https://meusjogosde360.com.br/wp-content/uploads/2026/08/wipeout-create-crash.webp",
+    download: "https://meusjogosde360.com.br/?x360_dl=394&p=0",
+    gameplay: "https://youtu.be/S05Bn_Dj91I?si=AM1YjIl2hWNvK9QW",
+    novo: false
+  },  {
+    nome: "Sonic",
+    genero: "Ação",
+    imagem: "https://i.imgur.com/RZ09p30.jpeg",
+    download: "https://api.whatsapp.com/send?phone=5541988958854&text=Olá,%20tenho%20interesse%20no%20jogo%20Sonic",
+    gameplay: "",
+    novo: false
+  },
+    ];
+
+    const jogosPorPagina = 9;
+
+    function renderizarPagina(pagina) {
+        const container = document.getElementById("gamesContainer");
+        container.innerHTML = "";
+
+        const inicio = (pagina - 1) * jogosPorPagina;
+        const fim = inicio + jogosPorPagina;
+        const jogosDaPagina = jogos.slice(inicio, fim);
+
+        if (jogosDaPagina.length === 0) {
+            container.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #aaa; padding: 20px;">Nenhum jogo cadastrado na página ${pagina} ainda.</p>`;
+        } else {
+            jogosDaPagina.forEach(jogo => {
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <div class="card__art">
+                        ${jogo.novo ? '<span class="card__novo">✦ Novo</span>' : ''}
+                        <img src="${jogo.imagem}" alt="${jogo.nome}">
+                        <div class="card__overlay">
+                            <a href="${jogo.download}" class="card__btn card__btn--dl">Download</a>
+                            <a href="${jogo.gameplay}" target="_blank" class="card__btn card__btn--gp">Gameplay</a>
+                        </div>
+                    </div>
+                    <h3 class="card__title">${jogo.nome}</h3>
+                    <div class="card__genre">${jogo.genero}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll(".page-btn").forEach(btn => {
+            btn.classList.remove("active");
+            if (parseInt(btn.innerText) === pagina) {
+                btn.classList.add("active");
+            }
+        });
+
+        const section = document.querySelector('.section');
+        if (section) {
+            window.scrollTo({ top: section.offsetTop - 20, behavior: 'smooth' });
+        }
+    }
+
+    function criarPaginacao() {
+        const pagContainer = document.getElementById("pagination");
+        pagContainer.innerHTML = "";
+
+        const totalPaginasCalculado = Math.max(1, Math.ceil(jogos.length / jogosPorPagina));
+
+        for (let i = 1; i <= totalPaginasCalculado; i++) {
+            const btn = document.createElement("button");
+            btn.className = "page-btn";
+            btn.innerText = i;
+            btn.onclick = () => renderizarPagina(i);
+            pagContainer.appendChild(btn);
+        }
+    }
+
+    criarPaginacao();
+    renderizarPagina(1);
+</script>
+
+</body>
+</html>
